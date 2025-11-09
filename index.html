@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Solver</title>
+<style>
+  body {font-family: Arial; background:#f4f4f4; text-align:center; padding:20px;}
+  textarea{width:90%;height:120px;padding:10px;border-radius:8px;border:2px solid #2563eb;}
+  button{padding:10px 20px;background:#2563eb;color:white;border:none;border-radius:8px;}
+  #answer{margin-top:15px;background:white;padding:10px;border-radius:8px;}
+</style>
+</head>
+<body>
+<h2>🧠 AI Solver App</h2>
+<textarea id="question" placeholder="Type your question here..."></textarea><br>
+<button onclick="solve()">Solve</button>
+<div id="answer"></div>
+
+<script>
+async function solve(){
+ const q=document.getElementById('question').value.trim();
+ if(!q) return alert('Please enter your question!');
+ document.getElementById('answer').innerHTML='Thinking... 🤔';
+ const res=await fetch("https://api.monkedev.com/fun/chat?msg="+encodeURIComponent(q));
+ const data=await res.json();
+ document.getElementById('answer').innerHTML=data.response || 'No answer found.';
+}
+</script>
+</body>
+</html>
